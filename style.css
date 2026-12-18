@@ -383,6 +383,8 @@ h1 {
 }
 
 .prose p + p { margin-block-start: 0.85rem; }
+.section > .plain-list + .prose,
+.section > .rows + .prose { margin-block-start: 0.9rem; }
 .prose { max-width: 62ch; }
 
 /* ============ البطل ============ */
