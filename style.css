@@ -391,6 +391,12 @@ h1 {
 .section > .rows + .prose { margin-block-start: 0.9rem; }
 .prose { max-width: 62ch; }
 
+.src-note {
+  margin-block-start: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 /* ============ البطل ============ */
 
 .hero {
