@@ -498,7 +498,7 @@ a, button, summary, label { cursor: pointer; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: .9rem 1.6rem;
-  max-width: 54rem;
+  max-width: 48rem;
 }
 .services li {
   display: flex;
