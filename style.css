@@ -449,15 +449,18 @@ a, button, summary, label { cursor: pointer; }
   background: url(images/heart.svg) center / contain no-repeat;
 }
 
-.about-side { display: grid; gap: 1.4rem; }
+.about-side {
+  display: grid;
+  gap: 1.4rem;
+  align-content: space-between;
+}
 
 /* رسمة العروسين: من unDraw، رخصة حرة، والألوان اتحوّلت لألوان الصفحة */
-.couple-art { margin: 0; }
-.couple-art img { width: 100%; height: auto; }
-
-/* صورة الدكتور بنزل تحت الرسمة، مش على نفس سطر العنوان */
-@media (min-width: 56.01rem) {
-  .about-side { padding-block-start: .4rem; }
+.couple-art { margin: 1.8rem 0 0; }
+.couple-art img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-card);
 }
 
 .portrait { margin: 0; }
@@ -512,9 +515,8 @@ a, button, summary, label { cursor: pointer; }
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: .9rem 1.6rem;
-  max-width: 48rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem 2.4rem;
 }
 .services li {
   display: flex;
@@ -537,23 +539,32 @@ a, button, summary, label { cursor: pointer; }
 .svc-ic .ic { width: 1.45rem; height: 1.45rem; }
 
 .scope {
-  margin-block-start: 1.8rem;
-  padding: 1.3rem 1.6rem;
+  margin-block-start: 2rem;
+  padding: 1.5rem 1.6rem;
   background: var(--surface);
   border-radius: var(--r-card);
   box-shadow: var(--shadow-soft);
-  max-width: 52rem;
+}
+.scope p { max-width: 44rem; margin: 0; }
+@media (min-width: 56.01rem) {
+  .scope {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    gap: 1.6rem;
+    align-items: start;
+  }
+  .scope .sub-h { margin: 0; }
 }
 .scope .sub-h { margin-block-start: 0; }
 .scope p { margin: 0; }
 
 /* المستندات */
 
-.docs { display: grid; gap: .7rem; max-width: 54rem; }
+.docs { display: grid; gap: .8rem; }
 
 .doc {
   background: var(--surface);
-  border-radius: 18px;
+  border-radius: var(--r-card);
   box-shadow: var(--shadow-soft);
 }
 .doc > summary {
@@ -562,10 +573,10 @@ a, button, summary, label { cursor: pointer; }
   justify-content: space-between;
   gap: 1rem;
   min-height: 3.2rem;
-  padding: .85rem 1.4rem;
+  padding: .85rem 1.6rem;
   font-weight: 700;
   list-style: none;
-  border-radius: 18px;
+  border-radius: var(--r-card);
 }
 .doc > summary::-webkit-details-marker { display: none; }
 .doc > summary::after {
@@ -578,7 +589,7 @@ a, button, summary, label { cursor: pointer; }
 }
 .doc[open] > summary::after { transform: rotate(-135deg) translate(-2px, 2px); }
 .doc[open] > summary { color: var(--rose-cta-dark); }
-.doc .list { padding: 0 1.4rem 1.1rem; }
+.doc .list { padding: 0 1.6rem 1.2rem; }
 
 .note { margin-block-start: 1.3rem; font-size: .95rem; color: var(--ink-soft); }
 .note a {
@@ -599,26 +610,26 @@ a, button, summary, label { cursor: pointer; }
 }
 .shots li {
   background: var(--surface);
-  border-radius: 18px;
+  border-radius: var(--r-card);
   box-shadow: var(--shadow-soft);
   padding: .6rem;
 }
-.shots img { width: 100%; border-radius: 12px; }
+/* اللقطات بتتعرض بمقاسها الأصلي عشان تفضل واضحة، والكارت بيفضل بعرض الصفحة */
+.shots img { width: auto; max-width: 100%; margin-inline: auto; border-radius: 12px; }
 
 /* المقالات */
 
 .empty {
-  max-width: 40rem;
-  padding: 2.1rem 1.6rem;
+  padding: 3rem 1.6rem;
   text-align: center;
   background: var(--surface);
   border-radius: var(--r-card);
   box-shadow: var(--shadow-soft);
   border: 2px dashed #F3C9D2;
 }
-.empty-mark { width: 2.6rem; height: 2.6rem; color: var(--rose); margin: 0 auto .7rem; }
+.empty-mark { width: 3.2rem; height: 3.2rem; color: var(--rose); margin: 0 auto .9rem; }
 .empty-t { margin: 0 0 .35rem; font-weight: 700; font-size: 1.08rem; }
-.empty-p { margin: 0; color: var(--ink-soft); }
+.empty-p { margin: 0 auto; max-width: 32rem; color: var(--ink-soft); }
 
 /* التواصل */
 
@@ -735,6 +746,7 @@ a, button, summary, label { cursor: pointer; }
 
 @media (max-width: 56rem) {
   .about { grid-template-columns: 1fr; gap: 2.2rem; }
+  .services { grid-template-columns: repeat(2, 1fr); }
   .about-side { grid-template-columns: 1fr 1fr; align-items: start; }
   .contact { grid-template-columns: 1fr; }
   .hours-card { grid-template-columns: 1fr; padding: .4rem; }
