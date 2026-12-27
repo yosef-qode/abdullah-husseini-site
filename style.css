@@ -288,11 +288,47 @@ a, button, summary, label { cursor: pointer; }
 }
 .nav-mob ul a:hover { background: var(--bg); color: var(--rose-cta-dark); }
 
+/* ---------- فواصل وزخرفة بين الأقسام ---------- */
+
+.sep {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(100% - 2.5rem, var(--wrap));
+  margin: 0 auto;
+}
+.sep::before,
+.sep::after {
+  content: "";
+  flex: 1;
+  border-block-start: 2px dashed #F3C9D2;
+}
+.sep span {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  background: url(images/heart.svg) center / contain no-repeat;
+}
+
+.sec { position: relative; overflow: hidden; }
+
+.bg-heart {
+  position: absolute;
+  width: 24rem;
+  height: 24rem;
+  opacity: .08;
+  pointer-events: none;
+  color: var(--rose);
+}
+.bg-heart-a { inset-inline-start: -5rem; inset-block-start: 3rem; }
+.bg-heart-b { inset-inline-end: -6rem; inset-block-end: 1rem; width: 20rem; height: 20rem; opacity: .07; }
+
 /* ---------- شريط المواعيد ---------- */
 
 .hours-band { padding-block: 1.6rem .5rem; scroll-margin-block-start: 5.5rem; }
 
 .hours-card {
+  position: relative;
   display: grid;
   grid-template-columns: 1.15fr 1fr .85fr;
   background: var(--surface);
@@ -300,6 +336,17 @@ a, button, summary, label { cursor: pointer; }
   box-shadow: var(--shadow-lift);
   padding: .5rem;
   gap: .5rem;
+}
+
+.hours-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1.1rem;
+  inset-inline-start: 1.6rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: url(images/heart.svg) center / contain no-repeat;
+  transform: rotate(-12deg);
 }
 
 .fact { padding: 1.1rem 1.3rem; border-radius: 16px; }
@@ -333,12 +380,24 @@ a, button, summary, label { cursor: pointer; }
 .sec { padding-block: 3.6rem; scroll-margin-block-start: 5.5rem; }
 
 .sec-h {
+  position: relative;
   margin: 0 0 .8rem;
+  padding-inline-start: 1.7rem;
   font-family: var(--font-display);
   font-size: clamp(1.7rem, 3.6vw, 2.3rem);
   font-weight: 700;
   line-height: 1.35;
   color: var(--rose-ink);
+}
+
+.sec-h::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: .45em;
+  width: 1.05rem;
+  height: 1.05rem;
+  background: url(images/heart.svg) center / contain no-repeat;
 }
 
 .sub-h {
@@ -641,8 +700,24 @@ a, button, summary, label { cursor: pointer; }
   .sec { padding-block: 2.8rem; }
   .hero { padding-block: 1.6rem 5.5rem; }
   .hero-hearts { height: 8rem; inset-block-end: -1.6rem; }
-  /* الأزرار العائمة بتختفي على الموبايل، وزرار الاتصال في الشريط الثابت بيقوم بدورها */
-  .floaters { display: none; }
+  /* الأزرار العائمة على الموبايل: شريط سفلي كامل العرض، والخلفية بتحجز له مساحة فمافيش محتوى بيتغطى في آخر الصفحة */
+  .foot { padding-block-end: calc(2.6rem + 4.8rem); }
+  .floaters {
+    inset-inline: 0;
+    inset-block-end: 0;
+    flex-direction: row;
+    gap: .5rem;
+    padding: .55rem .7rem calc(.55rem + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    box-shadow: 0 -6px 20px rgba(202, 129, 149, .18);
+  }
+  .fl {
+    flex: 1 1 0;
+    min-height: 3rem;
+    border-radius: 14px;
+    font-size: .95rem;
+    box-shadow: none;
+  }
   .services { columns: 1; }
   .about-side { grid-template-columns: 1fr; }
   .contact-card { padding: 1.2rem 1.2rem; }
@@ -655,4 +730,10 @@ a, button, summary, label { cursor: pointer; }
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
   }
+}
+
+/* شاشات ضيقة جدا: البطل بيقصر شوية عشان كارت المواعيد يبقى فوق الشريط السفلي */
+@media (max-width: 22.5rem) {
+  .hero { padding-block-end: 3.4rem; }
+  .hero-lede { font-size: .98rem; }
 }
