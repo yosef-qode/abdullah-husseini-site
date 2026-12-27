@@ -272,6 +272,9 @@ a, button, summary, label { cursor: pointer; }
   display: grid;
   gap: .1rem;
   min-width: 12rem;
+  max-height: min(70vh, 22rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--surface);
   border-radius: var(--r-card);
   box-shadow: var(--shadow-lift);
@@ -280,6 +283,7 @@ a, button, summary, label { cursor: pointer; }
 .nav-mob ul a {
   display: flex;
   align-items: center;
+  gap: .65rem;
   min-height: 2.75rem;
   padding: 0 .9rem;
   border-radius: 12px;
@@ -435,6 +439,10 @@ a, button, summary, label { cursor: pointer; }
 }
 
 .about-side { display: grid; gap: 1.4rem; }
+/* صورة الدكتور بنزل شوية تحت، مش على نفس سطر العنوان */
+@media (min-width: 56.01rem) {
+  .about-side { padding-block-start: 6rem; }
+}
 
 .portrait { margin: 0; }
 .portrait img {
@@ -467,28 +475,50 @@ a, button, summary, label { cursor: pointer; }
 
 /* الخدمات */
 
+/* أيقونات مسطّحة مرسومة للصفحة، نفس مدرسة «مودة»: وردي بس طبعا مش منقول */
+
+.ic-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ic {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--rose-cta);
+}
+.ic-sm { width: 1.15rem; height: 1.15rem; stroke-width: 1.8; }
+
 .services {
   margin: 0;
   padding: 0;
   list-style: none;
-  columns: 2;
-  column-gap: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .9rem 1.6rem;
+  max-width: 54rem;
 }
 .services li {
-  position: relative;
-  padding-inline-start: 1.6rem;
-  margin-block-end: .65rem;
-  break-inside: avoid;
+  display: flex;
+  align-items: flex-start;
+  gap: .8rem;
+  font-size: 1rem;
+  line-height: 1.6;
 }
-.services li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  inset-block-start: .5rem;
-  width: .9rem;
-  height: .9rem;
-  background: url(images/heart.svg) center / contain no-repeat;
+.svc-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-block-start: -.15rem;
+  border-radius: 13px;
+  background: #FBE4E8;
+  box-shadow: 0 2px 6px rgba(202, 129, 149, .12);
 }
+.svc-ic .ic { width: 1.45rem; height: 1.45rem; }
 
 .scope {
   margin-block-start: 1.8rem;
@@ -718,7 +748,9 @@ a, button, summary, label { cursor: pointer; }
     font-size: .95rem;
     box-shadow: none;
   }
-  .services { columns: 1; }
+  .services { grid-template-columns: 1fr; gap: .7rem; }
+  .svc-ic { width: 2.25rem; height: 2.25rem; border-radius: 12px; }
+  .svc-ic .ic { width: 1.3rem; height: 1.3rem; }
   .about-side { grid-template-columns: 1fr; }
   .contact-card { padding: 1.2rem 1.2rem; }
   .hours-card { box-shadow: var(--shadow-soft); }
