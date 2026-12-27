@@ -427,11 +427,16 @@ a, button, summary, label { cursor: pointer; }
 
 .about {
   display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 3rem;
-  align-items: start;
+  gap: 2.8rem;
 }
-.about-txt .sub-h:first-of-type { margin-block-start: 1.2rem; }
+/* المؤهلات والمواقع والعضوية في تلات أعمدة تحت الافتتاحية، عشان القسم ما يبقاش نصه فاضي */
+.about-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem 2.6rem;
+  margin-block-start: 1.6rem;
+}
+.about-col .sub-h { margin-block-start: 0; }
 
 .list { margin: 0; padding: 0; list-style: none; }
 .list li {
@@ -449,19 +454,14 @@ a, button, summary, label { cursor: pointer; }
   background: url(images/heart.svg) center / contain no-repeat;
 }
 
+/* السكرين وصورة الدكتور جنب بعض في آخر القسم: الصورة بقت آخر حاجة، ومفيش فراغ تحت النص */
 .about-side {
   display: grid;
-  gap: 1.4rem;
-  align-content: space-between;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
 }
-
-/* رسمة العروسين: من unDraw، رخصة حرة، والألوان اتحوّلت لألوان الصفحة */
-.couple-art { margin: 1.8rem 0 0; }
-.couple-art img {
-  width: 100%;
-  height: auto;
-  border-radius: var(--r-card);
-}
+.about-side figure { margin: 0; }
 
 .portrait { margin: 0; }
 .portrait img {
@@ -745,9 +745,9 @@ a, button, summary, label { cursor: pointer; }
 }
 
 @media (max-width: 56rem) {
-  .about { grid-template-columns: 1fr; gap: 2.2rem; }
+  .about { gap: 2.2rem; }
+  .about-cols { grid-template-columns: 1fr 1fr; }
   .services { grid-template-columns: repeat(2, 1fr); }
-  .about-side { grid-template-columns: 1fr 1fr; align-items: start; }
   .contact { grid-template-columns: 1fr; }
   .hours-card { grid-template-columns: 1fr; padding: .4rem; }
   .fact + .fact { border-inline-start: 0; border-block-start: 1px solid var(--line); border-radius: 16px; }
@@ -779,7 +779,8 @@ a, button, summary, label { cursor: pointer; }
   .services { grid-template-columns: 1fr; gap: .7rem; }
   .svc-ic { width: 2.25rem; height: 2.25rem; border-radius: 12px; }
   .svc-ic .ic { width: 1.3rem; height: 1.3rem; }
-  .about-side { grid-template-columns: 1fr; }
+  .about-cols { grid-template-columns: 1fr; gap: 1.1rem; }
+  .about-side { grid-template-columns: 1fr; gap: 1.4rem; }
   .contact-card { padding: 1.2rem 1.2rem; }
   .hours-card { box-shadow: var(--shadow-soft); }
 }
