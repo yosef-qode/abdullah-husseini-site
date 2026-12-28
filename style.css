@@ -91,7 +91,8 @@ a, button, summary, label { cursor: pointer; }
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: 3.6rem 4.6rem;
+  /* الحشو السفلي بيسيب مساحة لشريط القلوب المطلق، عشان الرسمة ما تدخلش فيه */
+  padding-block: 3.6rem 7rem;
   text-align: center;
 }
 
@@ -141,6 +142,20 @@ a, button, summary, label { cursor: pointer; }
   max-width: 40rem;
   margin-inline: auto;
 }
+
+/* رسمة العروسين جنب الافتتاحية والأزرار في البطل، ومكانها تحت الأزرار على الموبايل */
+.hero-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  gap: 2rem;
+  align-items: center;
+  max-width: 52rem;
+  margin-inline: auto;
+  margin-block-start: .6rem;
+}
+.hero-band-txt { min-width: 0; }
+.hero-art { margin: 0; }
+.hero-art img { display: block; width: 100%; height: auto; }
 
 .hero-hearts {
   position: absolute;
@@ -745,6 +760,8 @@ a, button, summary, label { cursor: pointer; }
 }
 
 @media (max-width: 56rem) {
+  .hero-band { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; justify-items: center; }
+  .hero-art { width: min(19rem, 70%); }
   .about { gap: 2.2rem; }
   .about-cols { grid-template-columns: 1fr 1fr; }
   .services { grid-template-columns: repeat(2, 1fr); }
@@ -756,8 +773,9 @@ a, button, summary, label { cursor: pointer; }
 @media (max-width: 40rem) {
   body { font-size: 1rem; }
   .sec { padding-block: 2.8rem; }
-  .hero { padding-block: 1.6rem 5.5rem; }
+  .hero { padding-block: 1.6rem 6.6rem; }
   .hero-hearts { height: 5rem; --hs: .55; }
+  .hero-art { width: min(17rem, 66%); margin-block-start: .4rem; }
   /* الأزرار العائمة على الموبايل: شريط سفلي كامل العرض، والخلفية بتحجز له مساحة فمافيش محتوى بيتغطى في آخر الصفحة */
   .foot { padding-block-end: calc(2.6rem + 4.8rem); }
   .floaters {
@@ -795,6 +813,6 @@ a, button, summary, label { cursor: pointer; }
 
 /* شاشات ضيقة جدا: البطل بيقصر شوية عشان كارت المواعيد يبقى فوق الشريط السفلي */
 @media (max-width: 22.5rem) {
-  .hero { padding-block-end: 3.4rem; }
+  .hero { padding-block-end: 5.4rem; }
   .hero-lede { font-size: .98rem; }
 }
