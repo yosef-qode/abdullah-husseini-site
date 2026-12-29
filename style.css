@@ -170,6 +170,17 @@ a, button, summary, label { cursor: pointer; }
 .hero-art { margin: 0; }
 .hero-art img { display: block; width: 100%; height: auto; }
 
+/* شريط الزخرفة الهندسية: نجمة ثمانية متكررة، خفيفة ورا النص */
+.hero-girih {
+  position: absolute; inset: 0 0 4.6rem;
+  background-image: url(images/hero-girih.svg);
+  background-size: 128px 128px;
+  opacity: .34;
+  -webkit-mask-image: radial-gradient(ellipse 82% 40% at 50% 56%, #000 0, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 40% at 50% 56%, #000 0, #000 40%, transparent 100%);
+  pointer-events: none; z-index: 1;
+}
+
 /* شريط القلوب تحت البطل: صف قلوب بأحجام مختلفة بيتمايل فوق وتحت على خط واحد،
    وفوقه قلوب صغيرة متفرقة زي رشة. الصف بيتفرش على عرض الشاشة كله على الديسكتوب،
    وعلى الموبايل بيفضل صف واحد أصغر من غير القلوب المتفرقة. */
@@ -969,10 +980,10 @@ a, button, summary, label { cursor: pointer; }
   .sec { padding-block: 2.8rem; }
   .hero { padding-block: 1.6rem 6.6rem; }
   .hero-hearts { height: 4.6rem; --hs: .52; }
+  .hero-art { width: min(17rem, 66%); margin-block-start: .4rem; }
   .hh-row-back { display: none; }
   .foot-hearts { gap: .4rem; }
   .foot-hearts .hh { width: calc(var(--s) * .75rem); }
-  .hero-art { width: min(17rem, 66%); margin-block-start: .4rem; }
   .hero-name::before, .hero-name::after { width: .9rem; height: .9rem; margin-inline: .4rem; }
   /* الأزرار العائمة على الموبايل: شريط سفلي كامل العرض، والخلفية بتحجز له مساحة فمافيش محتوى بيتغطى في آخر الصفحة */
   .foot { padding-block-end: calc(2.6rem + 4.8rem); }
