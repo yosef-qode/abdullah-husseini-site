@@ -680,17 +680,57 @@ a, button, summary, label { cursor: pointer; }
 
 /* المقالات */
 
-.empty {
-  padding: 3rem 1.6rem;
-  text-align: center;
+.arts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: .9rem;
+}
+.art {
+  display: flex;
   background: var(--surface);
   border-radius: var(--r-card);
   box-shadow: var(--shadow-soft);
-  border: 2px dashed #F3C9D2;
 }
-.empty-mark { width: 3.2rem; height: 3.2rem; color: var(--rose); margin: 0 auto .9rem; }
-.empty-t { margin: 0 0 .35rem; font-weight: 700; font-size: 1.08rem; }
-.empty-p { margin: 0 auto; max-width: 32rem; color: var(--ink-soft); }
+/* الكارت كله لينك واحد، فمساحة الضغط كبيرة والجملة الطويلة بتلتف جوّاه */
+.art-link {
+  flex: 1 1 auto;
+  display: block;
+  padding: 1.1rem 1.3rem;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+.art-t {
+  position: relative;
+  display: block;
+  padding-inline-start: 1.45rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+/* قلب صغير قبل العنوان، زي نقط قوائم «عن المأذون» */
+.art-t::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: .38em;
+  width: .85rem;
+  height: .85rem;
+  background: url(images/heart.svg) center / contain no-repeat;
+}
+.art-link:hover .art-t { color: var(--rose-cta-dark); text-decoration: underline; }
+.art-m {
+  display: block;
+  margin-block-start: .3rem;
+  padding-inline-start: 1.45rem;
+  font-size: .92rem;
+  color: var(--ink-soft);
+}
+@media (min-width: 56.01rem) {
+  .arts { grid-template-columns: 1fr 1fr; }
+}
 
 /* التواصل */
 
