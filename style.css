@@ -1015,3 +1015,70 @@ a, button, summary, label { cursor: pointer; }
   .hero { padding-block-end: 5.4rem; }
   .hero-lede { font-size: .98rem; }
 }
+
+/* أرقام التليفون: لمسة تنسخ الرقم، والاتصال والواتساب أزرار لوحدهم */
+.contact-list.phones li { margin-block-end: .5rem; }
+.num-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .7rem;
+}
+.num-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: .4rem 0;
+  background: none;
+  border: 0;
+  border-block-end: 1px solid var(--rose);
+  font: inherit;
+  color: var(--ink);
+  text-align: start;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.num-copy:hover { color: var(--rose-cta-dark); }
+.num { font-variant-numeric: tabular-nums; }
+.copy-hint {
+  font-size: .78rem;
+  color: var(--rose-cta-dark);
+  white-space: nowrap;
+}
+.num-copy.copied { border-block-end-color: var(--rose-cta-dark); }
+.num-act {
+  font-size: .85rem;
+  color: var(--rose-cta);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  padding: .5rem .15rem;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+.num-act:hover { color: var(--rose-cta-dark); }
+
+/* فيسبوك وتيك توك: أيقونة العلامة الرسمية بجوار الاسم */
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  padding: .4rem .95rem;
+  background: var(--bg);
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  font-size: .95rem;
+  text-decoration: none;
+}
+.social-link:hover { background: var(--bg-tint); color: var(--rose-cta-dark); }
+.social-ico { width: 1.15rem; height: 1.15rem; flex: none; fill: currentColor; }
