@@ -694,13 +694,28 @@ a, button, summary, label { cursor: pointer; }
   box-shadow: var(--shadow-soft);
 }
 /* الكارت كله لينك واحد، فمساحة الضغط كبيرة والجملة الطويلة بتلتف جوّاه */
-.art-link {
+.art-link,
+.art-body {
   flex: 1 1 auto;
-  display: block;
+  display: flex;
+  flex-direction: column;
   padding: 1.1rem 1.3rem;
+  overflow-wrap: break-word;
+}
+.art-link {
   color: var(--ink);
   text-decoration: none;
-  overflow-wrap: break-word;
+}
+/* صورة المقال لو اتوضعت: بتقعد فوق العنوان بنسبة 16:9 وبتتقص لتملا الإطار.
+   الكارت اللي من غير صورة بيفضل زي ما هو، فالصور تنزل واحدة واحدة. */
+.art-thumb {
+  order: -1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-block-end: .9rem;
+  background: var(--bg-tint);
 }
 .art-t {
   position: relative;
@@ -730,6 +745,7 @@ a, button, summary, label { cursor: pointer; }
 }
 @media (min-width: 56.01rem) {
   .arts { grid-template-columns: 1fr 1fr; }
+  .office-gallery { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* التواصل */
@@ -761,6 +777,73 @@ a, button, summary, label { cursor: pointer; }
   opacity: .8;
 }
 .contact-card .sub-h:first-child { margin-block-start: 0; }
+
+/* اسم المكتب والمؤهلات في أول كارت، سطر فوق سطر بدل نص متلزق */
+.contact-title {
+  display: grid;
+  gap: .3rem;
+  margin: 0;
+}
+.contact-title span:first-child {
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--rose-cta-dark);
+}
+.contact-title span:nth-child(2) {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.contact-title span:last-child {
+  font-size: .95rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+/* المكاتب: الاسم، العنوان، ولينك الخريطة تحت بعض */
+.contact-list.offices li {
+  display: grid;
+  gap: .1rem;
+  margin-block-end: 1.1rem;
+}
+.contact-list.offices li:last-child { margin-block-end: 0; }
+.office-name { font-weight: 700; }
+.office-addr {
+  font-size: .95rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.contact-list .office-map {
+  justify-self: start;
+  min-height: 0;
+  padding-block: .25rem;
+  font-size: .92rem;
+  color: var(--rose-cta);
+  border-block-end: 0;
+  text-decoration: underline;
+}
+.contact-list .office-map:hover { color: var(--rose-cta-dark); }
+
+/* جاليري صور المكاتب تحت كروت التواصل، عمود واحد على الموبايل وتلاتة على الكمبيوتر */
+.office-gallery {
+  display: grid;
+  gap: 1.2rem;
+  margin-block-start: 1.5rem;
+}
+.office-fig { margin: 0; }
+.office-fig img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: var(--bg-tint);
+}
+.office-fig figcaption {
+  margin-block-start: .55rem;
+  font-size: .88rem;
+  color: var(--ink-soft);
+}
 
 .contact-list { margin: 0; padding: 0; list-style: none; }
 .contact-list li { margin-block-end: .35rem; }
@@ -875,6 +958,7 @@ a, button, summary, label { cursor: pointer; }
   .about-cols { grid-template-columns: 1fr 1fr; }
   .services { grid-template-columns: repeat(2, 1fr); }
   .contact { grid-template-columns: 1fr; }
+  .office-gallery { grid-template-columns: 1fr; }
   .hours-card { grid-template-columns: 1fr; padding: .4rem; }
   .fact + .fact { border-inline-start: 0; border-block-start: 1px solid var(--line); border-radius: 16px; }
 }
