@@ -120,6 +120,19 @@ a, button, summary, label { cursor: pointer; }
   color: var(--ink);
 }
 
+/* قلب صغير على جنب الاسم، واحد يمين وواحد شمال */
+.hero-name::before,
+.hero-name::after {
+  content: "";
+  display: inline-block;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-inline: .65rem;
+  vertical-align: .08em;
+  background: url(images/heart.svg) center / contain no-repeat;
+  opacity: .8;
+}
+
 .hero-where {
   margin: 1.1rem auto 0;
   font-size: .98rem;
@@ -835,6 +848,7 @@ a, button, summary, label { cursor: pointer; }
   .foot-hearts { gap: .4rem; }
   .foot-hearts .hh { width: calc(var(--s) * .75rem); }
   .hero-art { width: min(17rem, 66%); margin-block-start: .4rem; }
+  .hero-name::before, .hero-name::after { width: .9rem; height: .9rem; margin-inline: .4rem; }
   /* الأزرار العائمة على الموبايل: شريط سفلي كامل العرض، والخلفية بتحجز له مساحة فمافيش محتوى بيتغطى في آخر الصفحة */
   .foot { padding-block-end: calc(2.6rem + 4.8rem); }
   .floaters {
