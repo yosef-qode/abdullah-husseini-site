@@ -94,6 +94,8 @@ a, button, summary, label { cursor: pointer; }
   /* الحشو السفلي بيسيب مساحة لشريط القلوب المطلق، عشان الرسمة ما تدخلش فيه */
   padding-block: 3.6rem 7rem;
   text-align: center;
+  /* ارتفاع شريط القلوب */
+  --hearts-h: 7.5rem;
 }
 
 .hero-in { position: relative; width: calc(100% - 3rem); margin-inline: auto; z-index: 2; }
@@ -170,17 +172,6 @@ a, button, summary, label { cursor: pointer; }
 .hero-art { margin: 0; }
 .hero-art img { display: block; width: 100%; height: auto; }
 
-/* شريط الزخرفة الهندسية: نجمة ثمانية متكررة، خفيفة ورا النص */
-.hero-girih {
-  position: absolute; inset: 0 0 4.6rem;
-  background-image: url(images/hero-girih.svg);
-  background-size: 128px 128px;
-  opacity: .34;
-  -webkit-mask-image: radial-gradient(ellipse 82% 40% at 50% 56%, #000 0, #000 40%, transparent 100%);
-  mask-image: radial-gradient(ellipse 82% 40% at 50% 56%, #000 0, #000 40%, transparent 100%);
-  pointer-events: none; z-index: 1;
-}
-
 /* شريط القلوب تحت البطل: صف قلوب بأحجام مختلفة بيتمايل فوق وتحت على خط واحد،
    وفوقه قلوب صغيرة متفرقة زي رشة. الصف بيتفرش على عرض الشاشة كله على الديسكتوب،
    وعلى الموبايل بيفضل صف واحد أصغر من غير القلوب المتفرقة. */
@@ -188,7 +179,7 @@ a, button, summary, label { cursor: pointer; }
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;
-  height: 7.5rem;
+  height: var(--hearts-h);
   overflow: hidden;
   z-index: 1;
   pointer-events: none;
@@ -979,7 +970,8 @@ a, button, summary, label { cursor: pointer; }
   body { font-size: 1rem; }
   .sec { padding-block: 2.8rem; }
   .hero { padding-block: 1.6rem 6.6rem; }
-  .hero-hearts { height: 4.6rem; --hs: .52; }
+  .hero { --hearts-h: 4.6rem; }
+  .hero-hearts { --hs: .52; }
   .hero-art { width: min(17rem, 66%); margin-block-start: .4rem; }
   .hh-row-back { display: none; }
   .foot-hearts { gap: .4rem; }
