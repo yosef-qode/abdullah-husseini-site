@@ -157,25 +157,42 @@ a, button, summary, label { cursor: pointer; }
 .hero-art { margin: 0; }
 .hero-art img { display: block; width: 100%; height: auto; }
 
+/* شريط القلوب تحت البطل: صف قلوب بأحجام مختلفة بيتمايل فوق وتحت على خط واحد،
+   وفوقه قلوب صغيرة متفرقة زي رشة. الصف بيتفرش على عرض الشاشة كله على الديسكتوب،
+   وعلى الموبايل بيفضل صف واحد أصغر من غير القلوب المتفرقة. */
 .hero-hearts {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 7.5rem;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+  color: var(--rose);
+}
+.hh-row {
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  height: 6rem;
-  overflow: hidden;
-  z-index: 1;
-  pointer-events: none;
-  color: var(--rose);
+  padding-inline: .15rem;
 }
-/* قلب واحد بنفس المنحنى، بأحجام متفاوتة زي ما هي، وكلهم على خط واحد */
+/* قلب واحد بنفس المنحنى، بأحجام وشفافيات متفاوتة، و--y بيرفعه عن الخط */
 .hh {
   flex: none;
   width: calc(var(--s) * 1rem * var(--hs, 1));
   height: auto;
   opacity: var(--o, 1);
+}
+.hh-row .hh { margin-block-end: calc(var(--y, 0) * 1rem * var(--hs, 1)); }
+/* الصف التاني: قلوب أصغر وباهتة فوق الصف الكبير، متوزّعة بينه فتبان كزينة معلّقة */
+.hh-row-back {
+  inset-block-end: 1.5rem;
+  justify-content: space-around;
+  padding-inline: 1.2rem;
+  opacity: .85;
 }
 
 /* ---------- شريط الأقسام ---------- */
@@ -323,7 +340,7 @@ a, button, summary, label { cursor: pointer; }
 .sep {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: .55rem;
   width: min(100% - 2.5rem, var(--wrap));
   margin: 0 auto;
 }
@@ -333,12 +350,13 @@ a, button, summary, label { cursor: pointer; }
   flex: 1;
   border-block-start: 2px dashed #F3C9D2;
 }
+/* فاصل بين الأقسام: خط متقطّع وفي نصه تلات قلوب (صغير، كبير، صغير) */
 .sep span {
   flex: none;
-  width: 1.4rem;
-  height: 1.4rem;
   background: url(images/heart.svg) center / contain no-repeat;
 }
+.sep-h { width: 1.4rem; height: 1.4rem; }
+.sep-h-sm { width: .85rem; height: .85rem; opacity: .6; }
 
 .sec { position: relative; overflow: hidden; }
 
@@ -352,6 +370,8 @@ a, button, summary, label { cursor: pointer; }
 }
 .bg-heart-a { inset-inline-start: -5rem; inset-block-start: 3rem; }
 .bg-heart-b { inset-inline-end: -6rem; inset-block-end: 1rem; width: 20rem; height: 20rem; opacity: .07; }
+.bg-heart-c { inset-inline-end: -6rem; inset-block-start: 2.5rem; width: 22rem; height: 22rem; opacity: .06; }
+.bg-heart-d { inset-inline-start: -7rem; inset-block-end: 3rem; width: 19rem; height: 19rem; opacity: .06; }
 
 /* ---------- شريط المواعيد ---------- */
 
@@ -377,6 +397,19 @@ a, button, summary, label { cursor: pointer; }
   height: 2.2rem;
   background: url(images/heart.svg) center / contain no-repeat;
   transform: rotate(-12deg);
+}
+
+/* قلب تاني على الركن المقابل، أصغر وباهت، عشان الكارت يبقى مزيّن من الجهتين */
+.hours-card::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -1.1rem;
+  inset-inline-end: 1.6rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: url(images/heart.svg) center / contain no-repeat;
+  transform: rotate(12deg);
+  opacity: .55;
 }
 
 .fact { padding: 1.1rem 1.3rem; border-radius: 16px; }
@@ -655,10 +688,24 @@ a, button, summary, label { cursor: pointer; }
   align-items: start;
 }
 .contact-card {
+  position: relative;
   background: var(--surface);
   border-radius: var(--r-card);
   box-shadow: var(--shadow-soft);
   padding: 1.5rem 1.6rem;
+}
+
+/* قلب صغير على ركن كارت التواصل، زي كارت المواعيد */
+.contact-card::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -.85rem;
+  inset-inline-start: 1.4rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: url(images/heart.svg) center / contain no-repeat;
+  transform: rotate(-12deg);
+  opacity: .8;
 }
 .contact-card .sub-h:first-child { margin-block-start: 0; }
 
@@ -709,6 +756,15 @@ a, button, summary, label { cursor: pointer; }
   display: block;
 }
 .foot-in { position: relative; display: grid; gap: .5rem; }
+/* صف قلوب صغير في أول التذييل، بينه وبين الموجة */
+.foot-hearts {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: .55rem;
+  margin-block-end: .4rem;
+  color: var(--rose);
+}
 .foot-name { margin: 0; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--rose-ink); }
 .foot-note { margin: 0; font-size: .92rem; max-width: 44rem; color: var(--ink-soft); }
 .foot-nav { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-block-start: .6rem; }
@@ -728,7 +784,7 @@ a, button, summary, label { cursor: pointer; }
   position: fixed;
   inset-block-end: .9rem;
   inset-inline-end: .9rem;
-  display: flex;
+  display: none;
   flex-direction: row-reverse;
   gap: .45rem;
   z-index: 30;
@@ -774,11 +830,15 @@ a, button, summary, label { cursor: pointer; }
   body { font-size: 1rem; }
   .sec { padding-block: 2.8rem; }
   .hero { padding-block: 1.6rem 6.6rem; }
-  .hero-hearts { height: 5rem; --hs: .55; }
+  .hero-hearts { height: 4.6rem; --hs: .52; }
+  .hh-row-back { display: none; }
+  .foot-hearts { gap: .4rem; }
+  .foot-hearts .hh { width: calc(var(--s) * .75rem); }
   .hero-art { width: min(17rem, 66%); margin-block-start: .4rem; }
   /* الأزرار العائمة على الموبايل: شريط سفلي كامل العرض، والخلفية بتحجز له مساحة فمافيش محتوى بيتغطى في آخر الصفحة */
   .foot { padding-block-end: calc(2.6rem + 4.8rem); }
   .floaters {
+    display: flex;
     inset-inline: 0;
     inset-block-end: 0;
     flex-direction: row;

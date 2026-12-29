@@ -1,0 +1,16 @@
+name: Site checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check nav lists, WhatsApp links, and internal anchors stay in sync
+        run: node scripts/check-site.mjs
