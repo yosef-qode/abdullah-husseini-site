@@ -20,8 +20,8 @@
   --line: #F3DEE2;
   --line-blue: #D8E3EE;
 
-  --shadow-soft: 0 6px 20px rgba(202, 129, 149, .16);
-  --shadow-lift: 0 12px 30px rgba(202, 129, 149, .22);
+  --shadow-soft: 0 6px 20px rgba(50, 65, 72, .10);
+  --shadow-lift: 0 12px 30px rgba(50, 65, 72, .14);
 
   --font-body: "Cairo", "Segoe UI", system-ui, sans-serif;
   --font-display: "Amiri", "Cairo", serif;
@@ -72,7 +72,7 @@ a, button, summary, label { cursor: pointer; }
 .skip {
   position: absolute;
   inset-inline-start: 1rem;
-  inset-block-start: -5rem;
+  inset-block-start: .8rem;
   z-index: 60;
   background: var(--blue);
   color: #fff;
@@ -80,9 +80,11 @@ a, button, summary, label { cursor: pointer; }
   border-radius: var(--r-pill);
   text-decoration: none;
   font-weight: 700;
-  transition: inset-block-start .15s ease;
+  /* فوق الشاشة بـtransform بدل تحريك inset-block-start، عشان مفيش إعادة تخطيط في كل إطار */
+  transform: translateY(-6rem);
+  transition: transform .15s ease;
 }
-.skip:focus { inset-block-start: .8rem; color: #fff; }
+.skip:focus { transform: none; color: #fff; }
 
 .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
 
@@ -592,14 +594,12 @@ a, button, summary, label { cursor: pointer; }
   flex: none;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-block-start: -.15rem;
-  border-radius: 13px;
-  background: #FBE4E8;
-  box-shadow: 0 2px 6px rgba(202, 129, 149, .12);
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-block-start: .22rem;
+  color: var(--rose);
 }
-.svc-ic .ic { width: 1.45rem; height: 1.45rem; }
+.svc-ic .ic { width: 1.35rem; height: 1.35rem; }
 
 .scope {
   margin-block-start: 2rem;
@@ -987,7 +987,7 @@ a, button, summary, label { cursor: pointer; }
     gap: .5rem;
     padding: .55rem .7rem calc(.55rem + env(safe-area-inset-bottom, 0px));
     background: var(--surface);
-    box-shadow: 0 -6px 20px rgba(202, 129, 149, .18);
+    box-shadow: 0 -4px 16px rgba(50, 65, 72, .10);
   }
   .fl {
     flex: 1 1 0;
@@ -997,8 +997,8 @@ a, button, summary, label { cursor: pointer; }
     box-shadow: none;
   }
   .services { grid-template-columns: 1fr; gap: .7rem; }
-  .svc-ic { width: 2.25rem; height: 2.25rem; border-radius: 12px; }
-  .svc-ic .ic { width: 1.3rem; height: 1.3rem; }
+  .svc-ic { width: 1.2rem; height: 1.2rem; margin-block-start: .2rem; }
+  .svc-ic .ic { width: 1.2rem; height: 1.2rem; }
   .about-cols { grid-template-columns: 1fr; gap: 1.1rem; }
   .about-side { grid-template-columns: 1fr; gap: 1.4rem; }
   .contact-card { padding: 1.2rem 1.2rem; }
