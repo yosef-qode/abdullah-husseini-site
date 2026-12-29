@@ -1039,12 +1039,40 @@ a, button, summary, label { cursor: pointer; }
   -webkit-user-select: text;
   user-select: text;
 }
+.num-copy { position: relative; }
 .num-copy:hover { color: var(--rose-cta-dark); }
 .num { font-variant-numeric: tabular-nums; }
+/* تأكيد النسخ: بيطلع لفوق شوية وبيبهت، من غير ما يزحزح الرقم */
 .copy-hint {
-  font-size: .78rem;
+  position: absolute;
+  inset-block-end: 88%;
+  inset-inline-start: 0;
+  font-size: .75rem;
+  line-height: 1;
   color: var(--rose-cta-dark);
   white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  /* خلفية بلون الكارت عشان يفضل مقروء لو عدّى على سطر فوقه */
+  background: var(--surface);
+  padding: .12rem .35rem;
+  border-radius: var(--r-pill);
+}
+.num-copy.copied .copy-hint { animation: hint-drift 1.8s ease-out both; }
+@keyframes hint-drift {
+  0%   { opacity: 0; transform: translateY(.4em); }
+  12%  { opacity: 1; transform: translateY(0); }
+  55%  { opacity: 1; transform: translateY(-.15em); }
+  100% { opacity: 0; transform: translateY(-.55em); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .num-copy.copied .copy-hint { animation: hint-fade 1.8s ease-out both; }
+}
+@keyframes hint-fade {
+  0%   { opacity: 0; }
+  12%  { opacity: 1; }
+  60%  { opacity: 1; }
+  100% { opacity: 0; }
 }
 .num-copy.copied { border-block-end-color: var(--rose-cta-dark); }
 .num-act {
