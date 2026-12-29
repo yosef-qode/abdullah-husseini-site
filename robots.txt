@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yosef-qode.github.io/abdullah-husseini-site/sitemap.xml
