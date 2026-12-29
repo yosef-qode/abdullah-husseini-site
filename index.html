@@ -594,6 +594,15 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && m.open) { close(); if (summary) { summary.focus(); } }
   });
+  /* لو المساحة تحت الزرار مش كفاية للقائمة، تفتح لفوق عشان ما تتقطعش */
+  function place() {
+    var ul = m.querySelector('ul');
+    if (!m.open || !ul) { m.classList.remove('up'); return; }
+    var space = window.innerHeight - summary.getBoundingClientRect().bottom - 84;
+    m.classList.toggle('up', ul.offsetHeight > space);
+  }
+  m.addEventListener('toggle', place);
+  window.addEventListener('resize', place);
 })();
 </script>
 </body>

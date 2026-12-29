@@ -351,6 +351,8 @@ a, button, summary, label { cursor: pointer; }
   text-decoration: none;
 }
 .nav-mob ul a:hover { background: var(--bg); color: var(--rose-cta-dark); }
+/* لو مفيش مكان تحت الزرار (زي أول الصفحة والزرار تحت البطل)، القائمة بتفتح لفوق بدل ما تتقطع */
+.nav-mob.up ul { inset-block-start: auto; inset-block-end: calc(100% + .55rem); }
 
 /* ---------- فواصل وزخرفة بين الأقسام ---------- */
 
