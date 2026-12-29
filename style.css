@@ -685,6 +685,7 @@ a, button, summary, label { cursor: pointer; }
   padding: 0;
   list-style: none;
   display: grid;
+  align-items: start;
   gap: .9rem;
 }
 .art {
