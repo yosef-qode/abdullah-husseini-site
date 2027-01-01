@@ -105,6 +105,32 @@
 
 <main id="main" itemscope itemtype="https://schema.org/LocalBusiness">
 
+  <!-- بيانات منظّمة تكمّل تعريف LocalBusiness: العنوان والمواعيد والإحداثيات.
+       كل القيم دي معروضة بالكلام في الصفحة، والميتا نفسها مش ظاهرة. -->
+  <div class="sr-only">
+    <div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+      <meta itemprop="streetAddress" content="أمام محطة المترو مباشرة، فوق معمل ألفا وبيتزا المهندس">
+      <meta itemprop="addressLocality" content="المرج القديمة">
+      <meta itemprop="addressRegion" content="القاهرة">
+      <meta itemprop="addressCountry" content="EG">
+    </div>
+    <div itemprop="geo" itemscope itemtype="https://schema.org/GeoCoordinates">
+      <meta itemprop="latitude" content="30.1520082">
+      <meta itemprop="longitude" content="31.2416511">
+    </div>
+    <div itemprop="openingHoursSpecification" itemscope itemtype="https://schema.org/OpeningHoursSpecification">
+      <meta itemprop="dayOfWeek" content="https://schema.org/Sunday">
+      <meta itemprop="dayOfWeek" content="https://schema.org/Monday">
+      <meta itemprop="dayOfWeek" content="https://schema.org/Tuesday">
+      <meta itemprop="dayOfWeek" content="https://schema.org/Wednesday">
+      <meta itemprop="dayOfWeek" content="https://schema.org/Thursday">
+      <meta itemprop="dayOfWeek" content="https://schema.org/Friday">
+      <meta itemprop="dayOfWeek" content="https://schema.org/Saturday">
+      <meta itemprop="opens" content="15:00">
+      <meta itemprop="closes" content="23:00">
+    </div>
+  </div>
+
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-in">
       <h1 class="hero-title" id="hero-title">
